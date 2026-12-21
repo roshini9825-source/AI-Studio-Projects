@@ -1,0 +1,118 @@
+{
+    "games":  [
+                  {
+                      "id":  "aurelia-chess",
+                      "version":  "1.0.0",
+                      "entry":  "index.html",
+                      "thumbnail":  "thumbnail.jpg",
+                      "name":  "Aurelia Chess",
+                      "category":  "Board",
+                      "description":  "3D antique chess with animated heirloom pieces and minted coin medallions. Local two-player and pass-and-play cups work offline; online matchmaking is optional.",
+                      "players":  "1-2",
+                      "controls":  [
+                                       "mouse",
+                                       "touch"
+                                   ],
+                      "accent":  "#c89f54",
+                      "hasScore":  false
+                  },
+                  {
+                      "id":  "bird-island-siege",
+                      "version":  "1.0.0",
+                      "entry":  "index.html",
+                      "thumbnail":  "thumbnail.jpg",
+                      "icon":  "favicon.png",
+                      "name":  "Bird Island Siege",
+                      "category":  "Physics",
+                      "description":  "Launch the flock from the giant slingshot to topple Piggy Island fortresses and rescue the stolen eggs.",
+                      "players":  "1",
+                      "controls":  [
+                                       "mouse",
+                                       "touch"
+                                   ],
+                      "accent":  "#f5b301",
+                      "hasScore":  true
+                  },
+                  {
+                      "id":  "blackbox-rl",
+                      "version":  "1.0.0",
+                      "entry":  "index.html",
+                      "thumbnail":  "thumbnail.jpg",
+                      "name":  "BLACKBOX // RL",
+                      "category":  "Stealth",
+                      "description":  "A 3D tactical stealth and reinforcement-learning maze heist. Outsmart corporate goons, seize the encrypted Black Box, and extract alive.",
+                      "players":  "1",
+                      "controls":  [
+                                       "keyboard",
+                                       "touch"
+                                   ],
+                      "accent":  "#22d3ee",
+                      "hasScore":  true
+                  },
+                  {
+                      "id":  "candy-busters",
+                      "name":  "Candy Busters",
+                      "description":  "A cozy tap-to-bust candy puzzle with 200 stages across 10 chapters. Blast clusters, forge Rockets, Bombs and Color Stars, and use cute tools to beat Sugar Glass, Cocoa Blocks and spreading Jam.",
+                      "category":  "Puzzle",
+                      "version":  "1.0.0",
+                      "entry":  "index.html",
+                      "thumbnail":  "thumbnail.jpg",
+                      "icon":  "favicon.png",
+                      "accent":  "#ff5ea8",
+                      "players":  "1",
+                      "controls":  [
+                                       "mouse",
+                                       "touch"
+                                   ],
+                      "hasScore":  true
+                  },
+                  {
+                      "id":  "iron-alley",
+                      "name":  "Iron Alley",
+                      "description":  "A 2D arcade street fighter with four distinct fighters, dynamic combat effects, local 2-player versus and synthesized sound.",
+                      "category":  "Fighting",
+                      "version":  "1.0.0",
+                      "entry":  "index.html",
+                      "thumbnail":  "thumbnail.jpg",
+                      "icon":  "favicon.png",
+                      "accent":  "#f97316",
+                      "players":  "1-2",
+                      "controls":  [
+                                       "keyboard",
+                                       "touch"
+                                   ],
+                      "hasScore":  false
+                  },
+                  {
+                      "id":  "shadow-ninja",
+                      "name":  "Shadow Ninja",
+                      "description":  "A 2D side-scrolling ninja platformer with 240 levels across six feudal Japanese worlds: stealth, katana combat, unlockable skins and boss battles.",
+                      "category":  "Action",
+                      "version":  "1.0.0",
+                      "entry":  "index.html",
+                      "thumbnail":  "thumbnail.jpg",
+                      "accent":  "#a855f7",
+                      "players":  "1",
+                      "controls":  [
+                                       "keyboard",
+                                       "touch"
+                                   ],
+                      "hasScore":  true
+                  },
+                  {
+                      "id":  "skyline-slinger",
+                      "version":  "1.0.0",
+                      "entry":  "index.html",
+                      "thumbnail":  "thumbnail.jpg",
+                      "name":  "Skyline Slinger",
+                      "category":  "Open World",
+                      "description":  "A 3D open-world superhero city game with web-swinging physics, skyscraper climbing, combat, and city patrol missions.",
+                      "players":  "1",
+                      "controls":  [
+                                       "keyboard"
+                                   ],
+                      "accent":  "#ef4444",
+                      "hasScore":  false
+                  }
+              ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "blackbox-rl",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "thumbnail": "thumbnail.jpg",
+  "name": "BLACKBOX // RL",
+  "category": "Stealth",
+  "description": "A 3D tactical stealth and reinforcement-learning maze heist. Outsmart corporate goons, seize the encrypted Black Box, and extract alive.",
+  "players": "1",
+  "controls": [
+    "keyboard",
+    "touch"
+  ],
+  "accent": "#22d3ee",
+  "hasScore": true
+}

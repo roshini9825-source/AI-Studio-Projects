@@ -1,0 +1,16 @@
+{
+  "id": "aurelia-chess",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "thumbnail": "thumbnail.jpg",
+  "name": "Aurelia Chess",
+  "category": "Board",
+  "description": "3D antique chess with animated heirloom pieces and minted coin medallions. Local two-player and pass-and-play cups work offline; online matchmaking is optional.",
+  "players": "1-2",
+  "controls": [
+    "mouse",
+    "touch"
+  ],
+  "accent": "#c89f54",
+  "hasScore": false
+}
