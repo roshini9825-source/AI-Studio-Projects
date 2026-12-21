@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "entry": "index.html",
   "thumbnail": "thumbnail.jpg",
-  "icon": "favicon.png",
   "name": "Bird Island Siege",
   "category": "Physics",
   "description": "Launch the flock from the giant slingshot to topple Piggy Island fortresses and rescue the stolen eggs.",

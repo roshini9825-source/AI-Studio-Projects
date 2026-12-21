@@ -6,7 +6,6 @@
   "version": "1.0.0",
   "entry": "index.html",
   "thumbnail": "thumbnail.jpg",
-  "icon": "favicon.png",
   "accent": "#ff5ea8",
   "players": "1",
   "controls": [
