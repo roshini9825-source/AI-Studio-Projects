@@ -1,0 +1,13 @@
+{
+  "id": "shadow-ninja",
+  "name": "Shadow Ninja",
+  "description": "A 2D side-scrolling ninja platformer with 240 levels across six feudal Japanese worlds: stealth, katana combat, unlockable skins and boss battles.",
+  "category": "Action",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "thumbnail": "thumbnail.jpg",
+  "accent": "#a855f7",
+  "players": "1",
+  "controls": ["keyboard", "touch"],
+  "hasScore": true
+}

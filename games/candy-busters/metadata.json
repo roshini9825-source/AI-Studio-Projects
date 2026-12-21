@@ -1,0 +1,6 @@
+{
+  "name": "Candy Busters",
+  "description": "Candy Busters is a cozy tap-to-bust candy puzzle game with 200 stages across 10 chapters. Blast matching clusters, forge Rockets, Bombs, and Color Stars, overcome Sugar Glass, Cocoa Blocks, Ribbon Locks, and spreading Jam, use cute Mallet, Whisk, Color Pop, and Shuffle tools, and unlock milestone gift boxes, coins, and chapter chests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

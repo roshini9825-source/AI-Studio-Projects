@@ -1,0 +1,16 @@
+{
+  "id": "temple-run-lost-kingdom",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "thumbnail": "thumbnail.jpg",
+  "name": "Temple Run: The Lost Kingdom",
+  "category": "Runner",
+  "description": "A 3D endless-running adventure across seven ancient kingdoms, fleeing a colossal awakened guardian.",
+  "players": "1",
+  "controls": [
+    "keyboard",
+    "touch"
+  ],
+  "accent": "#f59e0b",
+  "hasScore": true
+}

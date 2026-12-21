@@ -1,0 +1,133 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build all games
+        env:
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+        run: node scripts/build-games.mjs --install
+      - name: Hub tests and production build
+        working-directory: gaming-hub
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: hub-dist, path: gaming-hub/dist, retention-days: 7 }
+
+  windows:
+    needs: web
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: hub-dist, path: gaming-hub/dist }
+      - name: Package installer
+        working-directory: gaming-hub
+        shell: bash
+        env:
+          # Optional code signing (recommended): set these secrets to remove SmartScreen warnings over time.
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          npm ci --no-audit --no-fund
+          npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-installer, path: gaming-hub/release/GamingVerse-Setup.exe }
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - uses: actions/download-artifact@v4
+        with: { name: hub-dist, path: gaming-hub/dist }
+      - name: Build signed release APK
+        working-directory: gaming-hub
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+          GV_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          GV_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          GV_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          GV_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -e
+          test -n "$GV_KEYSTORE_B64" || { echo "ANDROID_KEYSTORE_BASE64 secret is missing – refusing to publish an unsigned release APK"; exit 1; }
+          echo "$GV_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          export GV_KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"
+          export GV_VERSION_NAME="${GITHUB_REF_NAME#v}"
+          export GV_VERSION_CODE="${GITHUB_RUN_NUMBER}"
+          npm ci --no-audit --no-fund
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/GamingVerse.apk"
+      - uses: actions/upload-artifact@v4
+        with: { name: android-apk, path: GamingVerse.apk }
+
+  publish:
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: windows-installer, path: out }
+      - uses: actions/download-artifact@v4
+        with: { name: android-apk, path: out }
+      - name: Checksums
+        working-directory: out
+        run: sha256sum GamingVerse-Setup.exe GamingVerse.apk > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            out/GamingVerse-Setup.exe
+            out/GamingVerse.apk
+            out/SHA256SUMS.txt
+
+  deploy-site:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stamp website with release info
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          printf 'window.GAMING VERSE = { repo: "%s", supportEmail: "" };\n' "$GITHUB_REPOSITORY" > website/config.js
+          printf '{"version":"%s","released":"%s","notes":["See the GitHub release page for full notes."]}\n' "$V" "$(date -u +%F)" > website/version.json
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Deploy hosting + Firestore rules
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          echo "$GOOGLE_APPLICATION_CREDENTIALS_JSON" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx --yes firebase-tools@13 deploy --only hosting,firestore --project "$FIREBASE_PROJECT_ID" --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"

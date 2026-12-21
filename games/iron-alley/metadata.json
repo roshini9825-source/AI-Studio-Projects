@@ -1,0 +1,6 @@
+{
+  "name": "Iron Alley",
+  "description": "A 2D arcade street fighting game with dynamic combat effects, four distinct fighters, local 2-player versus, and synthesized sound.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

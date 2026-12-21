@@ -1,0 +1,14 @@
+{
+  "id": "iron-alley",
+  "name": "Iron Alley",
+  "description": "A 2D arcade street fighter with four distinct fighters, dynamic combat effects, local 2-player versus and synthesized sound.",
+  "category": "Fighting",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "thumbnail": "thumbnail.jpg",
+  "icon": "favicon.png",
+  "accent": "#f97316",
+  "players": "1-2",
+  "controls": ["keyboard", "touch"],
+  "hasScore": false
+}

@@ -1,0 +1,35 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build all games (typecheck + vite build each)
+        run: |
+          for d in games/*/; do (cd "$d" && npm ci --no-audit --no-fund && npx tsc --noEmit); done
+          node scripts/build-games.mjs
+      - name: Hub – install, typecheck, unit tests, build
+        working-directory: gaming-hub
+        env: { ELECTRON_SKIP_BINARY_DOWNLOAD: '1' }
+        run: |
+          npm ci --no-audit --no-fund
+          npm run lint
+          npm test
+          npm run build
+      - name: Offline end-to-end test (Chromium, all external requests blocked)
+        run: |
+          npm i --no-save --prefix scripts playwright@1.49.0
+          npx --prefix scripts playwright install --with-deps chromium
+          NODE_PATH=scripts/node_modules node scripts/e2e-offline.cjs
+      - name: Dependency audit (production deps)
+        run: |
+          (cd gaming-hub && npm audit --omit=dev --audit-level=high)
+          for d in games/*/; do (cd "$d" && npm audit --omit=dev --audit-level=high); done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-reports, path: test-reports }

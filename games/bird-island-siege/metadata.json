@@ -1,0 +1,6 @@
+{
+  "name": "Bird Island Siege",
+  "description": "Launch the flock from the giant slingshot to topple Piggy Island fortresses and rescue the stolen eggs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

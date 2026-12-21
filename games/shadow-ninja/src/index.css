@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #090c11;
+    color: #f1f3f5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #ef4444;
+    outline-offset: 2px;
+  }
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.touch-btn {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@keyframes ninja-breathe {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.2px); }
+}
+
+@keyframes ninja-scarf-sway {
+  0%, 100% { transform: rotate(-2deg) skewX(0deg); }
+  50% { transform: rotate(4.5deg) skewX(-5deg); }
+}
+
+@keyframes ninja-obi-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes ninja-head-poise {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-1.2px) rotate(1.2deg); }
+}
+
+@keyframes ninja-slash-shimmer {
+  0%, 100% { opacity: 0.45; transform: scale(0.98) rotate(-2deg); }
+  50% { opacity: 0.92; transform: scale(1.03) rotate(2deg); }
+}
+
+@keyframes ninja-eye-pulse {
+  0%, 46%, 54%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.18); }
+}
+
+.ninja-breathe {
+  animation: ninja-breathe 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.ninja-scarf-sway {
+  animation: ninja-scarf-sway 2.1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+.ninja-obi-sway {
+  animation: ninja-obi-sway 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: right top;
+}
+
+.ninja-head-poise {
+  animation: ninja-head-poise 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.ninja-slash-shimmer {
+  animation: ninja-slash-shimmer 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.ninja-eye-blink {
+  animation: ninja-eye-pulse 4.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-umber-950: #16110e;
+  --color-umber-900: #1e1713;
+  --color-umber-850: #251d17;
+  --color-umber-800: #2f251e;
+  --color-parchment: #f3eadc;
+  --color-parchment-muted: #bfb19a;
+  --color-brass: #d0a85c;
+  --color-brass-bright: #e3be76;
+  --color-brass-deep: #9c7632;
+  --color-crimson: #c4493d;
+  --color-jade: #3f7d67;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #1b1511;
+    color: #f3eadc;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #d0a85c;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars inside modal lists */
+.aurelia-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.aurelia-scroll::-webkit-scrollbar-track {
+  background: rgba(20, 15, 12, 0.5);
+}
+
+.aurelia-scroll::-webkit-scrollbar-thumb {
+  background: rgba(208, 168, 92, 0.28);
+  border-radius: 3px;
+}
+
+.aurelia-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(208, 168, 92, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

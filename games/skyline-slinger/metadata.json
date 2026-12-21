@@ -1,0 +1,6 @@
+{
+  "name": "Skyline Slinger",
+  "description": "A 3D open-world superhero city game featuring web-swinging physics, skyscraper climbing, combat, and city patrol missions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

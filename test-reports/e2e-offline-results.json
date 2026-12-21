@@ -1,0 +1,272 @@
+{
+ "ranAt": "2026-12-21T06:11:03.637Z",
+ "results": [
+  {
+   "name": "Hub launches with no network",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Home shows featured game + recommendations",
+   "pass": true,
+   "detail": "Aurelia Chess | Aurelia Chess | Bird Island Siege | BLACKBOX // RL | Candy Busters | Iron Alley | Shadow Ninja | Skyline Slinger | Temple Run: The Lost Kingdom"
+  },
+  {
+   "name": "No online/offline badge; app name + icon shown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "No theme toggle (single kids layout)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Library lists all 8 games",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Library search filters",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Favourites toggle + filter",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[bird-island-siege] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=0 text=\"Bird Island Siege Island Map The Flock Controls Au\""
+  },
+  {
+   "name": "[bird-island-siege] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[bird-island-siege] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[bird-island-siege] save namespaced (gv:bird-island-siege:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[aurelia-chess] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=1 text=\"Sign in with Google Aurelia Chess  Antique carved \""
+  },
+  {
+   "name": "[aurelia-chess] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[aurelia-chess] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[aurelia-chess] save namespaced (gv:aurelia-chess:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[blackbox-rl] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=1 text=\"REINFORCEMENT LEARNING HEIST BLACKBOX // RL  Infil\""
+  },
+  {
+   "name": "[blackbox-rl] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[blackbox-rl] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[blackbox-rl] save namespaced (gv:blackbox-rl:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[skyline-slinger] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=1 text=\"Open-World 3D Superhero Patrol  Skyline Slinger  S\""
+  },
+  {
+   "name": "[skyline-slinger] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[skyline-slinger] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[skyline-slinger] save namespaced (gv:skyline-slinger:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[temple-run-lost-kingdom] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=1 text=\"\""
+  },
+  {
+   "name": "[temple-run-lost-kingdom] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[temple-run-lost-kingdom] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[temple-run-lost-kingdom] save namespaced (gv:temple-run-lost-kingdom:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[candy-busters] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=0 text=\"Candy Busters 200 Stages · 10 Chapters Play Candy \""
+  },
+  {
+   "name": "[candy-busters] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[candy-busters] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[candy-busters] save namespaced (gv:candy-busters:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[iron-alley] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=1 text=\"IRON ALLEY  2D Street Fighter · Best of three roun\""
+  },
+  {
+   "name": "[iron-alley] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[iron-alley] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[iron-alley] save namespaced (gv:iron-alley:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[shadow-ninja] starts inside hub (bridge ready)",
+   "pass": true,
+   "detail": "canvas=1 text=\"0 Coins · 0 Gems · 0 Shards Music On SFX On  2D Ac\""
+  },
+  {
+   "name": "[shadow-ninja] no runtime errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[shadow-ninja] pause hides + resume restores",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[shadow-ninja] save namespaced (gv:shadow-ninja:*)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[temple-run] real run played to game-over; game wrote its own save",
+   "pass": true,
+   "detail": "highScore=2178"
+  },
+  {
+   "name": "Hub read the real score from the game save",
+   "pass": true,
+   "detail": "hub score=2178"
+  },
+  {
+   "name": "Leaderboard (local) shows the score",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[candy-busters] real Stage 1 played by bot; game wrote its own save",
+   "pass": true,
+   "detail": "outcome=WIN attempts=1 taps=14 score=16204 clickErrs=0 "
+  },
+  {
+   "name": "Hub read Candy Busters score from the game save",
+   "pass": true,
+   "detail": "hub score=16204"
+  },
+  {
+   "name": "Achievement \"First Steps\" unlocked after real play",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Candy milestone \"Sweet Starter\" matches the real score (unlocked iff score >= 10,000)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Profile shows play time + sessions",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Account page honest about missing cloud config",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "IndexedDB holds profile + per-game saves",
+   "pass": true,
+   "detail": "xp=1261 ms=100786 saves=8"
+  },
+  {
+   "name": "After restart: profile XP/time/achievements preserved",
+   "pass": true,
+   "detail": "xp=1261 ach=7"
+  },
+  {
+   "name": "After restart: game's own save (high score) intact",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "After restart: the game itself reads back its persisted save",
+   "pass": true,
+   "detail": "game sees highScore=2178"
+  },
+  {
+   "name": "Zero external network requests attempted by hub or games",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "external": [],
+ "pageErrors": []
+}

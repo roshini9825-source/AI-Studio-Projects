@@ -1,0 +1,6 @@
+{
+  "name": "Shadow Ninja",
+  "description": "A 2D side-scrolling ninja action platformer featuring 240 levels across six feudal Japanese worlds with stealth, katana combat, unlockable skins, and boss battles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

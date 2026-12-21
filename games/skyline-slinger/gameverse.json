@@ -1,0 +1,15 @@
+{
+  "id": "skyline-slinger",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "thumbnail": "thumbnail.jpg",
+  "name": "Skyline Slinger",
+  "category": "Open World",
+  "description": "A 3D open-world superhero city game with web-swinging physics, skyscraper climbing, combat, and city patrol missions.",
+  "players": "1",
+  "controls": [
+    "keyboard"
+  ],
+  "accent": "#ef4444",
+  "hasScore": false
+}

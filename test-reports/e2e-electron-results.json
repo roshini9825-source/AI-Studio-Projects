@@ -1,0 +1,71 @@
+{
+ "ranAt": "2026-12-21T06:12:21.686Z",
+ "results": [
+  {
+   "name": "Electron app launches and hub renders from app://",
+   "pass": true,
+   "detail": "app://gameverse/index.html"
+  },
+  {
+   "name": "Window title",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Node integration off in renderer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Preload exposes only the explicit API",
+   "pass": true,
+   "detail": "backupSaves,importGameFolder,isFullscreen,listUserGames,quit,removeUserGame,setWindowSize,toggleFullscreen,version"
+  },
+  {
+   "name": "App version via IPC",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Library has all 8 games over app://",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Path traversal via app:// is not served",
+   "pass": true,
+   "detail": "status 404"
+  },
+  {
+   "name": "Navigation to external site blocked",
+   "pass": true,
+   "detail": "app://gameverse/index.html"
+  },
+  {
+   "name": "setWindowSize validates input",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Game starts inside Electron",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Real run played; save persisted in Electron profile",
+   "pass": true,
+   "detail": "highScore=1350"
+  },
+  {
+   "name": "Fullscreen toggles via IPC",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "After app restart: game save + profile persisted",
+   "pass": true,
+   "detail": "xp=167"
+  }
+ ],
+ "errors": []
+}

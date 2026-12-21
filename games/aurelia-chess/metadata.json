@@ -1,0 +1,6 @@
+{
+  "name": "Aurelia Chess",
+  "description": "3D antique chess with animated heirloom pieces and minted coin medallions, online two-player matchmaking, private rooms, and knockout tournaments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
